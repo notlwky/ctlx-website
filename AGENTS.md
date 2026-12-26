@@ -1,5 +1,11 @@
 # AGENTS.md
 
+## Rule 0
+
+- **Sync first. MANDATORY for every agent.** At the start of every session, before reading, planning or changing anything, run `git pull --ff-only`. Code is also changed and pushed from the VPS, so this checkout may be stale.
+- Branch without an upstream (e.g. a worktree): run `git fetch origin` and check what `origin/main` has that the branch lacks (`git log HEAD..origin/main`).
+- If the sync fails (diverged, uncommitted changes in the way, auth), STOP and tell the user. Never reset, discard changes or force-push to get past it.
+
 Personal one-page site for citalopram (CTLX). Repo: `github.com/whynoctlx/ctlx-website`.
 
 ## Stack
